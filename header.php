@@ -8,9 +8,9 @@ include('db.php');
 <html lang="en">
 
 <meta charset="UTF-8">
-<meta name="description" content="Inferno Co.">
+<meta name="description" content="StyleHub">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Inferno Co.</title>
+<title>StyleHub</title>
 
 <!-- Google Fonts Used -->
 <link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
@@ -98,8 +98,8 @@ include('db.php');
             <div class="inner-header">
                 <div class="row">
                     <div class="col-md-3 logo">
-                        <a href="index.php">
-                            <span>Inferno Co.</span>
+                        <a href="index.php" class="site-logo">
+                            <span class="logo-text">StyleHub</span>
                         </a>
                     </div>
 
