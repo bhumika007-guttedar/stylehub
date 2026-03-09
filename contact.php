@@ -38,7 +38,7 @@ include("header.php");
                         </div>
                         <div class="ci-text">
                             <span>Address:</span>
-                            <p>NUST H-12, Islamabad</p>
+                            <p>Mumbai, Maharashtra, India</p>
                         </div>
                     </div>
                     <div class="cw-item">
@@ -47,7 +47,7 @@ include("header.php");
                         </div>
                         <div class="ci-text">
                             <span>Phone:</span>
-                            <p>+92 3213352126</p>
+                            <p>+91 9876543210</p>
                         </div>
                     </div>
                     <div class="cw-item">
@@ -56,7 +56,7 @@ include("header.php");
                         </div>
                         <div class="ci-text">
                             <span>Email:</span>
-                            <p>Inferno Co.@gmail.com</p>
+                            <p>stylehub@gmail.com</p>
                         </div>
                     </div>
                 </div>
@@ -67,7 +67,7 @@ include("header.php");
                     <div class="leave-comment">
                         <h4>Leave A Message</h4>
                         <p>Our staff will call back later and answer your questions.</p>
-                        <form action="contact.php" class="comment-form">
+                        <form action="contact.php" method="post" class="comment-form">
                             <div class="row">
                                 <div class="col-lg-6">
                                     <input type="text" placeholder="Your name" class="form-control" name="name" required>

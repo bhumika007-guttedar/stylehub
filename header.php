@@ -6,15 +6,15 @@ include('db.php');
 
 <!DOCTYPE html>
 <html lang="en">
+<head>
 
 <meta charset="UTF-8">
-<meta name="description" content="StyleHub">
+<meta name="description" content="StyleHub - India's Premium Fashion Destination">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StyleHub</title>
+<title>StyleHub | India's Premium Fashion Store</title>
 
 <!-- Google Fonts Used -->
-<link href="https://fonts.googleapis.com/css?family=Muli:300,400,500,600,700,800,900&display=swap" rel="stylesheet">
-<link href='https://fonts.googleapis.com/css?family=Sofia' rel='stylesheet'>
+<link href="https://fonts.googleapis.com/css2?family=Muli:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&family=Sofia&display=swap" rel="stylesheet">
 
 <!-- Tab Icon -->
 
@@ -44,6 +44,14 @@ include('db.php');
     <!-- Header Section-->
 
     <header class="header-section">
+        <!-- Trust Banner -->
+        <div class="trust-banner">
+            <div class="container">
+                <span>🇮🇳 Free Delivery Across India</span>
+                <span>💳 COD Available</span>
+                <span>↩️ Easy 7-Day Returns</span>
+            </div>
+        </div>
         <!-- Top Bar -->
         <div class="header-top" id="top">
             <div class="container">
@@ -99,7 +107,7 @@ include('db.php');
                 <div class="row">
                     <div class="col-md-3 logo">
                         <a href="index.php" class="site-logo">
-                            <span class="logo-text">StyleHub</span>
+                            <span class="logo-text">Style<span class="logo-accent">Hub</span></span>
                         </a>
                     </div>
 

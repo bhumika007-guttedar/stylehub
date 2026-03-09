@@ -87,14 +87,6 @@ if (isset($_GET['del'])) {
 
 if (isset($_GET['upd'])) {
 
-
-    $p_id = $_GET['del'];
-
-
-    $query = "Delete from cart where products_id='$p_id'";
-
-    $run_query = mysqli_query($con, $query);
-
     echo "<script>window.open('shopping-cart.php','_self')</script>";
 }
 

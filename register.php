@@ -28,7 +28,7 @@ include('header.php');
             <div class="col-lg-6 offset-lg-3">
                 <div class="register-form">
                     <h2>Register</h2>
-                    <form action="register.php" method="post" enctype="multipart/form-data" id="logform">
+                    <form action="register.php" method="post" id="logform">
                         <div class="row">
                             <div class="group-input col-md-6">
                                 <label for="username">Name</label>
@@ -38,7 +38,16 @@ include('header.php');
                             </div>
                             <div class="group-input col-md-6">
                                 <label for="con">Contact *</label>
-                                <input type="text" id="con" name="contact" required>
+                                <div style="display:flex;gap:8px;align-items:center">
+                                    <select id="ccode" name="ccode" style="height:38px;border-radius:6px;padding:6px">
+                                        <option value="+91" selected>+91 (India)</option>
+                                        <option value="+44">+44 (UK)</option>
+                                        <option value="+86">+86 (China)</option>
+                                        <option value="+1">+1 (US)</option>
+                                        <option value="+61">+61 (Australia)</option>
+                                    </select>
+                                    <input type="text" id="con" name="contact" placeholder="10 digit mobile" required style="flex:1">
+                                </div>
                                 <div id="conerr" style="margin:20px 0"></div>
                             </div>
                         </div>
@@ -54,10 +63,6 @@ include('header.php');
                         <div class="group-input">
                             <label for="con-pass">Address *</label>
                             <input type="text" id="con-pass" name="address" required>
-                        </div>
-                        <div class="group-input">
-                            <label for="con-pass">Profile Image *</label>
-                            <input type="file" name="pimage" style="border: none; margin-top:6px;" required>
                         </div>
                         <button type="submit" class="site-btn register-btn" name="register">REGISTER</button>
                     </form>
@@ -85,7 +90,21 @@ include('footer.php');
 
         var letters = /^[A-Za-z]+$/;
         var em = /\S+@\S+\.\S+/;
-        var numbers = /^[0-9]{11}$/;
+        var ccode = $('#ccode').val();
+        var numbers;
+        if (ccode == '+91') {
+            numbers = /^[6-9][0-9]{9}$/; // India: 10 digits starting with 6-9
+        } else if (ccode == '+44') {
+            numbers = /^[0-9]{10,11}$/; // UK: 10-11 digits
+        } else if (ccode == '+86') {
+            numbers = /^[0-9]{11}$/; // China: 11 digits
+        } else if (ccode == '+1') {
+            numbers = /^[2-9][0-9]{9}$/; // US: 10 digits, basic rule
+        } else if (ccode == '+61') {
+            numbers = /^[0-9]{9}$/; // Australia: 9 digits (local)
+        } else {
+            numbers = /^[0-9]{6,15}$/; // fallback: 6-15 digits
+        }
 
 
         if (!name.match(letters)) {
@@ -98,9 +117,9 @@ include('footer.php');
         }
 
         if (!con.match(numbers)) {
+            var hint = (ccode=='+91') ? 'Enter valid 10-digit Indian mobile' : 'Enter valid phone number';
             $("#conerr").html(
-                "<span class='alert alert-danger'>" +
-                "Enter Valid Contact (11 Digit)</span>");
+                "<span class='alert alert-danger'>" + hint + "</span>");
 
             event.preventDefault();
         }
@@ -128,7 +147,9 @@ if (isset($_POST['register'])) {
     $c_email = $_POST['cemail'];
     $c_address = $_POST['address'];
     $c_pass = $_POST['password'];
-    $c_contact = $_POST['contact'];
+    $c_contact_raw = $_POST['contact'];
+    $c_code = isset($_POST['ccode']) ? $_POST['ccode'] : '';
+    $c_contact = trim($c_code . $c_contact_raw);
     $c_name = $_POST['name'];
 
     $c_ip = getRealIpUser();
@@ -136,26 +157,10 @@ if (isset($_POST['register'])) {
     $_SESSION['customer_email'] = $c_email;
     $c_id = $_SESSION['customer_email'];
 
-    $tardir = "img/customer/";
+    $fileName = 'default.png';
 
-    $fileName = basename($_FILES['pimage']['name']);
-
-    $targetPath = $tardir . $fileName;
-    $fileType = pathinfo($targetPath, PATHINFO_EXTENSION);
-
-    $allow = array('jpg', 'png', 'jpeg');
-
-
-    if (in_array($fileType, $allow)) {
-        if (move_uploaded_file($_FILES['pimage']['tmp_name'], $targetPath)) {
-            $insert_c = "Insert into customer (customer_name,customer_email,customer_pass,customer_address,customer_contact,customer_image,customer_ip)
+    $insert_c = "Insert into customer (customer_name,customer_email,customer_pass,customer_address,customer_contact,customer_image,customer_ip)
             values('$c_name','$c_email','$c_pass','$c_address','$c_contact','$fileName','$c_ip')";
-        }
-    } else {
-        echo "<script>alert('Image not Inserted.')</script>";
-    }
-
-
 
     $run_insert = mysqli_query($con, $insert_c);
 
